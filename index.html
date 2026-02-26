@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pizzeria Avanti Sennelager – Speisekarte & Kontakt</title>
+  <meta name="description" content="Pizzeria Avanti Sennelager in Paderborn – Speisekarte, Lieferzeiten und Kontakt. Online bestellen (Link folgt)." />
+  <style>
+    :root{
+      --bg:#0c0f12;
+      --card:#121821;
+      --text:#f2f5f7;
+      --muted:#b8c0c7;
+      --accent:#e3182d;
+      --accent2:#1c8f4a;
+      --line:rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1200px 600px at 20% -10%, rgba(227,24,45,.35), transparent 60%),
+                                             radial-gradient(900px 500px at 90% 0%, rgba(28,143,74,.22), transparent 55%),
+                                             var(--bg);
+         color:var(--text); line-height:1.5;}
+    a{color:inherit}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+    .topbar{position:sticky;top:0;z-index:50;background:rgba(12,15,18,.75);backdrop-filter: blur(10px);
+            border-bottom:1px solid var(--line);}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px;min-width:220px}
+    .brand img{height:34px;width:auto;display:block}
+    .navlinks{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+    .chip{padding:8px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted)}
+    .chip:hover{border-color:rgba(227,24,45,.6);color:var(--text)}
+    .hero{padding:32px 0 18px}
+    .heroGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+    @media(max-width:900px){.heroGrid{grid-template-columns:1fr}}
+    .panel{background:linear-gradient(180deg, rgba(18,24,33,.95), rgba(18,24,33,.75));
+           border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden}
+    .panelBody{padding:18px}
+    h1{margin:0 0 10px;font-size:38px;letter-spacing:-.02em}
+    .kicker{display:inline-flex;gap:10px;align-items:center;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+    .kicker span{display:inline-block;width:10px;height:10px;border-radius:99px;background:var(--accent)}
+    .btnRow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 14px;border-radius:14px;
+         text-decoration:none;font-weight:800;border:1px solid transparent}
+    .btnPrimary{background:var(--accent);color:#fff}
+    .btnPrimary:hover{filter:brightness(1.05)}
+    .btnGhost{border-color:var(--line);color:var(--text);background:transparent}
+    .btnGhost:hover{border-color:rgba(255,255,255,.25)}
+    .note{margin-top:12px;color:var(--muted);font-size:14px}
+    .heroImg{height:100%;min-height:260px;background:url('hero_pizza.jpg') center/cover no-repeat; position:relative}
+    .heroImg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, rgba(12,15,18,.0), rgba(12,15,18,.55));}
+    .badge{display:inline-flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:rgba(0,0,0,.35);
+           border:1px solid rgba(255,255,255,.15)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}}
+    .card{background:rgba(18,24,33,.75);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card h2{margin:0;padding:14px 16px;border-bottom:1px solid var(--line);font-size:18px}
+    .card .content{padding:14px 16px}
+    .meta{display:flex;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:14px}
+    .meta strong{color:var(--text)}
+    .section{padding:10px 0 26px}
+    .sectionTitle{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:18px 0 12px}
+    .sectionTitle h2{margin:0;font-size:24px}
+    .sectionTitle .hint{color:var(--muted);font-size:13px}
+    .menuGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media(max-width:980px){.menuGrid{grid-template-columns:1fr}}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{color:var(--muted);font-weight:800;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+    td.price{text-align:right;white-space:nowrap;font-weight:800}
+    .sizes{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:0 0 10px}
+    .pill{border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+    .subtle{color:var(--muted);font-size:13px;margin:8px 0 0}
+    .footer{padding:22px 0 34px;border-top:1px solid var(--line);color:var(--muted)}
+    .small{font-size:12px;color:var(--muted)}
+    .twoCol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media(max-width:900px){.twoCol{grid-template-columns:1fr}}
+    .hr{height:1px;background:var(--line);margin:12px 0}
+    .alert{border-left:4px solid var(--accent);padding:10px 12px;background:rgba(227,24,45,.10);border-radius:12px}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand">
+          <img src="logo.png" alt="Pizzeria Avanti Sennelager" />
+        </div>
+        <div class="navlinks">
+          <a class="chip" href="#speisekarte">Speisekarte</a>
+          <a class="chip" href="#angebote">Angebote</a>
+          <a class="chip" href="#lieferung">Lieferzeiten</a>
+          <a class="chip" href="#kontakt">Kontakt</a>
+          <a class="chip" href="#impressum">Impressum</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="heroGrid">
+        <div class="panel">
+          <div class="panelBody">
+            <div class="kicker"><span></span> Immer lecker & immer frisch</div>
+            <h1>Pizzeria Avanti Sennelager</h1>
+            <div class="meta">
+              <div><strong>Telefon:</strong> <a href="tel:+4952548044730">05254 80 44 730</a></div>
+              <div><strong>Adresse:</strong> Bielefelder Str. 129A, 33104 Paderborn</div>
+            </div>
+            <div class="btnRow">
+              <a class="btn btnPrimary" id="orderBtn" href="#" target="_blank" rel="noopener">Online bestellen (Link folgt)</a>
+              <a class="btn btnGhost" href="#speisekarte">Speisekarte ansehen</a>
+            </div>
+            <p class="note">
+              Bestell-Link (Oracle) kann später eingesetzt werden – ich habe den Button absichtlich als Platzhalter gelassen.
+            </p>
+            <div class="hr"></div>
+            <div class="twoCol">
+              <div class="badge">
+                <div>
+                  <div style="font-weight:900">Lieferung</div>
+                  <div class="small">ab 10 € in Sennelager, Schloß Neuhaus, Mastbruch</div>
+                </div>
+              </div>
+              <div class="badge">
+                <div>
+                  <div style="font-weight:900">Abholung</div>
+                  <div class="small">Bestellung & Vorbestellung möglich</div>
+                </div>
+              </div>
+            </div>
+            <p class="subtle alert" style="margin-top:12px">
+              Hinweis aus der Speisekarte: Mindestbestellwert / Orte wie oben; andere Orte auf Anfrage.
+            </p>
+          </div>
+        </div>
+        <div class="panel heroImg" aria-hidden="true"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="angebote" class="section">
+      <div class="sectionTitle">
+        <h2>Angebote</h2>
+        <div class="hint">Aus der aktuellen Speisekarte</div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h2>Montag – Drehspieß Tag</h2>
+          <div class="content">
+            <div><strong>Tasche</strong> (mit Salat und Tzatziki) – <strong>5,00 €</strong></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Mittwoch – Pizza Tag</h2>
+          <div class="content">
+            <div><strong>Pizza 28er</strong> – <strong>7,00 €</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lieferung" class="section">
+      <div class="sectionTitle">
+        <h2>Lieferzeiten</h2>
+      </div>
+      <div class="card">
+        <h2>Delivery Times</h2>
+        <div class="content">
+          <div class="meta">
+            <div><strong>Mo – Do:</strong> 17:00 – 22:00 Uhr</div>
+            <div><strong>Fr & Sa:</strong> 16:30 – 23:00 Uhr</div>
+            <div><strong>Sonntag:</strong> 17:00 – 22:00 Uhr</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="speisekarte" class="section">
+      <div class="sectionTitle">
+        <h2>Speisekarte</h2>
+        <div class="hint">Alle Preise in Euro</div>
+      </div>
+
+      <div class="menuGrid">
+        <div class="card">
+          <h2>Pizza</h2>
+          <div class="content">
+            <div class="sizes">
+              <span class="pill">22cm</span><span class="pill">28cm</span><span class="pill">40cm</span><span class="pill">60cm</span>
+            </div>
+            <table>
+              <thead>
+                <tr><th>Nr. & Name</th><th>Belag</th><th class="price">22</th><th class="price">28</th><th class="price">40</th><th class="price">60</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>01 Margherita</strong></td><td>Tomatensoße & Käse</td><td class="price">4,50</td><td class="price">7,00</td><td class="price">15,00</td><td class="price">25,00</td></tr>
+                <tr><td><strong>02 Salami</strong></td><td>Salami</td><td class="price">5,00</td><td class="price">8,00</td><td class="price">20,00</td><td class="price">30,00</td></tr>
+                <tr><td><strong>03 Schinken</strong></td><td>Schinken</td><td class="price">5,00</td><td class="price">8,00</td><td class="price">20,00</td><td class="price">30,00</td></tr>
+                <tr><td><strong>04 Funghi</strong></td><td>Pilze</td><td class="price">5,00</td><td class="price">8,00</td><td class="price">20,00</td><td class="price">30,00</td></tr>
+                <tr><td><strong>05 Hawaii</strong></td><td>Schinken & Ananas</td><td class="price">5,50</td><td class="price">8,00</td><td class="price">20,00</td><td class="price">32,00</td></tr>
+                <tr><td><strong>06 Vegetaria</strong></td><td>Paprika, Pilze, Artischocken, Zwiebeln & Oliven</td><td class="price">—</td><td class="price">8,00</td><td class="price">20,00</td><td class="price">32,00</td></tr>
+                <tr><td><strong>07 Tonno</strong></td><td>Thunfisch & Zwiebeln</td><td class="price">6,00</td><td class="price">9,00</td><td class="price">22,00</td><td class="price">33,00</td></tr>
+                <tr><td><strong>08 Pizza Drehspieß</strong></td><td>Hähnchenfleisch & Zwiebeln</td><td class="price">6,00</td><td class="price">9,00</td><td class="price">22,00</td><td class="price">33,00</td></tr>
+                <tr><td><strong>09 Mix Fix</strong></td><td>Hähnchen, Salami, Schinken, Hähnchenfleisch, Zwiebeln & Knoblauch</td><td class="price">6,00</td><td class="price">10,00</td><td class="price">24,00</td><td class="price">36,00</td></tr>
+                <tr><td><strong>10 Pizza Drehspieß Spezial</strong></td><td>Hähnchenfleisch, Brokkoli & Hollandaise Soße</td><td class="price">6,50</td><td class="price">10,00</td><td class="price">23,00</td><td class="price">34,00</td></tr>
+                <tr><td><strong>11 Roma</strong></td><td>Schinken & Pilze</td><td class="price">5,50</td><td class="price">8,50</td><td class="price">20,00</td><td class="price">32,00</td></tr>
+                <tr><td><strong>12 Krabben</strong></td><td>Krabben & Knoblauch</td><td class="price">5,50</td><td class="price">8,50</td><td class="price">22,00</td><td class="price">32,00</td></tr>
+
+                <tr><td><strong>13 Mista</strong></td><td>Salami, Schinken, Paprika & Pilze</td><td class="price">6,00</td><td class="price">9,00</td><td class="price">22,00</td><td class="price">35,00</td></tr>
+                <tr><td><strong>14 Mexicana</strong></td><td>Bolognese Soße, Mais, Salami & Peperoni</td><td class="price">—</td><td class="price">9,00</td><td class="price">22,00</td><td class="price">35,00</td></tr>
+                <tr><td><strong>15 Pollo</strong></td><td>Hähnchenbrust, Zwiebeln, Pilze & Mais</td><td class="price">6,00</td><td class="price">9,00</td><td class="price">22,00</td><td class="price">35,00</td></tr>
+                <tr><td><strong>16 Avanti</strong></td><td>Schinken, Salami, Pilze, Zwiebeln & Hollandaise Soße</td><td class="price">6,00</td><td class="price">9,00</td><td class="price">22,00</td><td class="price">35,00</td></tr>
+                <tr><td><strong>17 Sucuk Pizza</strong></td><td>Knoblauchwurst & Hollandaise Soße</td><td class="price">—</td><td class="price">9,00</td><td class="price">22,00</td><td class="price">32,00</td></tr>
+                <tr><td><strong>18 Spinat</strong></td><td>Spinat, Feta & Knoblauch</td><td class="price">—</td><td class="price">8,50</td><td class="price">22,00</td><td class="price">—</td></tr>
+                <tr><td><strong>19 Quattro Formaggio</strong></td><td>4 Käsesorten</td><td class="price">—</td><td class="price">8,50</td><td class="price">22,00</td><td class="price">33,00</td></tr>
+                <tr><td><strong>20 Diavolo</strong></td><td>Salami, scharfe Peperoni & Paprika</td><td class="price">6,00</td><td class="price">9,00</td><td class="price">22,00</td><td class="price">33,00</td></tr>
+                <tr><td><strong>20a Pizza Spaghetti Bolognese</strong></td><td>Spaghetti Bolognese</td><td class="price">—</td><td class="price">9,00</td><td class="price">22,00</td><td class="price">33,00</td></tr>
+              </tbody>
+            </table>
+            <p class="subtle">Alle Pizzen mit Tomatensoße und Käse.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Calzone</h2>
+          <div class="content">
+            <div class="sizes"><span class="pill">Klein</span><span class="pill">Mittel</span></div>
+            <table>
+              <thead><tr><th>Nr. & Name</th><th>Belag</th><th class="price">Klein</th><th class="price">Mittel</th></tr></thead>
+              <tbody>
+                <tr><td><strong>21 Calzone Classico</strong></td><td>Tomatensoße & Käse</td><td class="price">5,00</td><td class="price">7,00</td></tr>
+                <tr><td><strong>22 Calzone Mix Fix</strong></td><td>Hähnchen, Salami, Schinken, Hähnchenfleisch, Zwiebeln & Knoblauch</td><td class="price">6,00</td><td class="price">9,50</td></tr>
+                <tr><td><strong>23 Calzone Drehspieß</strong></td><td>Hähnchenfleisch & Zwiebeln</td><td class="price">6,00</td><td class="price">9,00</td></tr>
+                <tr><td><strong>24 Calzone Mista</strong></td><td>Salami, Schinken, Paprika & Pilze</td><td class="price">6,00</td><td class="price">9,00</td></tr>
+                <tr><td><strong>25 Calzone Hawaii</strong></td><td>Schinken & Ananas</td><td class="price">6,00</td><td class="price">9,00</td></tr>
+                <tr><td><strong>26 Calzone Tonno</strong></td><td>Thunfisch & Zwiebeln</td><td class="price">6,00</td><td class="price">9,00</td></tr>
+              </tbody>
+            </table>
+            <p class="subtle">Alle Calzonen mit Tomatensoße und Käse.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Drehspieß</h2>
+          <div class="content">
+            <p class="subtle" style="margin-top:0">
+              Drehspieß nach Döner-Art (aus Hähnchenfleisch). Beilage nach Wahl: Pommes oder Reis.
+              Sauce: Tzatziki, Knoblauch, Kräuter, Scharf, Cocktail.
+            </p>
+            <table>
+              <thead><tr><th>Nr. & Name</th><th>Beschreibung</th><th class="price">Preis</th></tr></thead>
+              <tbody>
+                <tr><td><strong>27 Teller</strong></td><td>mit Salat, Tzatziki und Pommes</td><td class="price">9,00</td></tr>
+                <tr><td><strong>28 Überbacken</strong></td><td>mit Gouda Käse überbacken und Pommes</td><td class="price">10,00</td></tr>
+                <tr><td><strong>29 Box</strong></td><td>mit Hähnchenfleisch und Pommes</td><td class="price">7,00</td></tr>
+                <tr><td><strong>30 Tasche</strong></td><td>mit Salat und Tzatziki</td><td class="price">6,00</td></tr>
+                <tr><td><strong>31 Lahmacun Spezial</strong></td><td>mit Salat, Tzatziki und Hähnchenfleisch</td><td class="price">8,00</td></tr>
+                <tr><td><strong>32 Lahmacun Käse</strong></td><td>mit Salat, Weißkäse und Tzatziki</td><td class="price">6,00</td></tr>
+                <tr><td><strong>33 Dürüm</strong></td><td>mit Salat und Tzatziki</td><td class="price">7,00</td></tr>
+                <tr><td><strong>33a Falafel Dürüm</strong></td><td>mit Salat und Tzatziki</td><td class="price">7,00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Salate</h2>
+          <div class="content">
+            <p class="subtle" style="margin-top:0">Alle Salate mit Joghurt-, Essig-Öl- und French Dressing.</p>
+            <table>
+              <thead><tr><th>Nr. & Name</th><th>Beschreibung</th><th class="price">Klein</th><th class="price">Groß</th></tr></thead>
+              <tbody>
+                <tr><td><strong>34 Bauern Salat</strong></td><td>Eisbergsalat, Tomaten, Gurken, Mais, Zwiebeln, Weißkäse & milde Peperoni</td><td class="price">5,50</td><td class="price">7,50</td></tr>
+                <tr><td><strong>35 Thunfisch Salat</strong></td><td>Eisbergsalat, Tomaten, Gurken, Mais & Zwiebeln</td><td class="price">5,50</td><td class="price">7,50</td></tr>
+                <tr><td><strong>36 Gemischter Salat</strong></td><td>Eisbergsalat, Tomaten, Gurken, Mais & Zwiebeln</td><td class="price">4,50</td><td class="price">6,50</td></tr>
+                <tr><td><strong>37 Drehspieß Salat</strong></td><td>Eisbergsalat, Tomaten, Gurken, Kraut, Mais, Zwiebeln, Hähnchenfleisch & Weißkäse</td><td class="price">6,00</td><td class="price">8,00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Schnitzel</h2>
+          <div class="content">
+            <table>
+              <thead><tr><th>Nr. & Name</th><th>Beschreibung</th><th class="price">Preis</th></tr></thead>
+              <tbody>
+                <tr><td><strong>38 Wiener Schnitzel</strong></td><td>mit Pommes und Salat</td><td class="price">8,00</td></tr>
+                <tr><td><strong>39 Balkan Schnitzel</strong></td><td>mit Pommes, Salat und Zigeunersoße</td><td class="price">9,50</td></tr>
+                <tr><td><strong>40 Jäger Schnitzel</strong></td><td>mit Pommes, Salat und Jägersoße</td><td class="price">9,50</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Pasta: Makkaroni</h2>
+          <div class="content">
+            <p class="subtle" style="margin-top:0">Alle Makkaroni mit Käse überbacken.</p>
+            <table>
+              <thead><tr><th>Nr. & Name</th><th>Soße</th><th class="price">Preis</th></tr></thead>
+              <tbody>
+                <tr><td><strong>53 Makkaroni Napoli</strong></td><td>Tomatensoße</td><td class="price">9,00</td></tr>
+                <tr><td><strong>54 Makkaroni Bolognese</strong></td><td>Hackfleischsoße</td><td class="price">10,00</td></tr>
+                <tr><td><strong>55 Makkaroni Panna</strong></td><td>Schinken, Käse & Sahnesoße</td><td class="price">10,00</td></tr>
+                <tr><td><strong>56 Makkaroni Brokkoli</strong></td><td>Brokkoli & Sahnesoße</td><td class="price">10,00</td></tr>
+                <tr><td><strong>57 Makkaroni Pollo</strong></td><td>Hähnchenbrust & Sahnesoße</td><td class="price">10,00</td></tr>
+                <tr><td><strong>58 Makkaroni 4 Käse</strong></td><td>4 Käsesorten</td><td class="price">10,00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Pasta: Spaghetti</h2>
+          <div class="content">
+            <p class="subtle" style="margin-top:0">Alle Spaghetti mit Käse überbacken.</p>
+            <table>
+              <thead><tr><th>Nr. & Name</th><th>Soße</th><th class="price">Preis</th></tr></thead>
+              <tbody>
+                <tr><td><strong>59 Spaghetti Napoli</strong></td><td>Tomatensoße</td><td class="price">9,00</td></tr>
+                <tr><td><strong>60 Spaghetti Bolognese</strong></td><td>Hackfleischsoße</td><td class="price">10,00</td></tr>
+                <tr><td><strong>61 Spaghetti Brokkoli</strong></td><td>Brokkoli & Sahnesoße</td><td class="price">10,00</td></tr>
+                <tr><td><strong>62 Spaghetti Pollo</strong></td><td>Hähnchenbrust & Sahnesoße</td><td class="price">10,00</td></tr>
+                <tr><td><strong>63 Spaghetti 4 Käse</strong></td><td>4 Käsesorten</td><td class="price">10,00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Pasta: Tortellini</h2>
+          <div class="content">
+            <p class="subtle" style="margin-top:0">Alle Tortellini mit Käse überbacken.</p>
+            <table>
+              <thead><tr><th>Nr. & Name</th><th>Soße</th><th class="price">Preis</th></tr></thead>
+              <tbody>
+                <tr><td><strong>64 Tortellini Napoli</strong></td><td>Tomatensoße</td><td class="price">9,50</td></tr>
+                <tr><td><strong>65 Tortellini Bolognese</strong></td><td>Hackfleischsoße</td><td class="price">10,00</td></tr>
+                <tr><td><strong>66 Tortellini Panna</strong></td><td>Schinken, Käse & Sahnesoße</td><td class="price">10,00</td></tr>
+                <tr><td><strong>67 Tortellini Pollo</strong></td><td>Hähnchenbrust & Sahnesoße</td><td class="price">10,00</td></tr>
+                <tr><td><strong>68 Tortellini 4 Käse</strong></td><td>4 Käsesorten</td><td class="price">10,00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Hamburger</h2>
+          <div class="content">
+            <table>
+              <thead><tr><th>Nr. & Name</th><th>Hinweis</th><th class="price">Preis</th></tr></thead>
+              <tbody>
+                <tr><td><strong>41 Hamburger Classic</strong></td><td>mit Fleisch, Salat und Pommes</td><td class="price">6,50</td></tr>
+                <tr><td><strong>42 Cheeseburger</strong></td><td>mit Fleisch, Salat und Pommes</td><td class="price">7,00</td></tr>
+                <tr><td><strong>43 Doubleburger</strong></td><td>mit Fleisch, Salat und Pommes</td><td class="price">8,50</td></tr>
+                <tr><td><strong>44 Chickenburger</strong></td><td>mit Fleisch, Salat, Gurken und Pommes</td><td class="price">6,00</td></tr>
+                <tr><td><strong>45 9× Chicken Nuggets</strong></td><td>mit Pommes</td><td class="price">8,00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Würste & Beilagen</h2>
+          <div class="content">
+            <table>
+              <thead><tr><th>Nr. & Name</th><th>Hinweis</th><th class="price">Preis</th></tr></thead>
+              <tbody>
+                <tr><td><strong>46 Currywurst</strong></td><td></td><td class="price">3,50</td></tr>
+                <tr><td><strong>47 Bratwurst</strong></td><td></td><td class="price">3,00</td></tr>
+                <tr><td><strong>48 Manta Platte</strong></td><td>Currywurst, Pommes & Salat Mayonnaise</td><td class="price">7,00</td></tr>
+                <tr><td><strong>50 Große Portion Pommes</strong></td><td></td><td class="price">4,00</td></tr>
+                <tr><td><strong>51 Cheese Chips</strong></td><td>Pommes mit Käse</td><td class="price">5,00</td></tr>
+                <tr><td><strong>52 Pizzabrötchen</strong></td><td>(Pizza bread)</td><td class="price">6,50</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Getränke</h2>
+          <div class="content">
+            <table>
+              <thead><tr><th>Nr. & Name</th><th>Größe</th><th class="price">Preis</th></tr></thead>
+              <tbody>
+                <tr><td><strong>70 Cola / Cola Zero / Sprite / Fanta</strong></td><td>0,33 L</td><td class="price">2,50</td></tr>
+                <tr><td><strong>71 Cola / Cola Zero / Sprite / Fanta</strong></td><td>1 L</td><td class="price">3,50</td></tr>
+                <tr><td><strong>72 Mezzo Mix</strong></td><td>1 L</td><td class="price">3,50</td></tr>
+                <tr><td><strong>73 Wasser</strong></td><td>0,50 L</td><td class="price">1,50</td></tr>
+                <tr><td><strong>74 Ayran</strong></td><td>0,25 L</td><td class="price">2,00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="kontakt" class="section">
+      <div class="sectionTitle">
+        <h2>Kontakt</h2>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h2>Telefon & Adresse</h2>
+          <div class="content">
+            <p style="margin:0">
+              <strong>Telefon:</strong> <a href="tel:+4952548044730">05254 80 44 730</a><br/>
+              <strong>Adresse:</strong> Bielefelder Str. 129A, 33104 Paderborn
+            </p>
+            <p class="subtle">Wenn du magst, kann ich dir noch einen Google-Maps-Link einbauen (URL von Google Maps reicht).</p>
+          </div>
+        </div>
+        <div class="card">
+          <h2>E-Mail</h2>
+          <div class="content">
+            <p style="margin:0"><strong>avanti.sennelager@gmail.com</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="impressum" class="section">
+      <div class="sectionTitle">
+        <h2>Impressum</h2>
+      </div>
+      <div class="card">
+        <h2>Angaben gemäß § 5 TMG</h2>
+        <div class="content">
+          <p style="margin-top:0">
+            <strong>Pizzeria Avanti Sennelager</strong><br/>
+            Bielefelder Str. 129A<br/>
+            33104 Paderborn
+          </p>
+          <p>
+            <strong>Inhaber:</strong> Ainndrin Bahde<br/>
+            <strong>E-Mail:</strong> avanti.sennelager@gmail.com<br/>
+            <strong>Telefon:</strong> 05254 80 44 730
+          </p>
+          <p class="small">
+            <strong>USt-IdNr.:</strong> (folgt)
+          </p>
+          <p class="small">
+            Hinweis: Das ist ein einfaches Basis-Impressum. Wenn du willst, kann ich dir auch eine eigene Datenschutz-Seite ergänzen
+            (ohne Rechtsberatung).
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div>© <span id="y"></span> Pizzeria Avanti Sennelager</div>
+      <div class="small" style="margin-top:8px">Bielefelder Str. 129A · 33104 Paderborn · Tel. 05254 80 44 730</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+
+    // Bestell-Link später hier ersetzen:
+    // const ORACLE_ORDER_URL = "https://...";
+    const ORACLE_ORDER_URL = "";
+    const btn = document.getElementById("orderBtn");
+    if(ORACLE_ORDER_URL){
+      btn.textContent = "Online bestellen";
+      btn.href = ORACLE_ORDER_URL;
+    } else {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        alert("Bestell-Link folgt noch. Sobald du ihn hast, kann man ihn hier in 10 Sekunden eintragen.");
+      });
+    }
+  </script>
+</body>
+</html>
